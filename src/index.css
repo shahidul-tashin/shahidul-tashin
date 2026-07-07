@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-body;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-medium text-ink leading-tight;
+  }
+  h1 { @apply text-4xl md:text-6xl; }
+  h2 { @apply text-2xl md:text-4xl; }
+  h3 { @apply text-xl; }
+  p { @apply text-slate leading-relaxed; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-brass;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-xs tracking-widest uppercase text-brass block mb-3;
+  }
+
+  .case-row {
+    @apply grid grid-cols-[40px_1fr] sm:grid-cols-[90px_1.6fr_1fr_90px_24px] gap-x-4 gap-y-1 items-center py-6 border-b border-line no-underline transition-colors hover:bg-white;
+  }
+  .case-num { @apply font-mono text-xs text-slate hidden sm:block; }
+  .case-title { @apply font-display text-xl text-ink transition-colors group-hover:text-brass; }
+  .case-role { @apply font-mono text-xs text-slate; }
+  .case-year { @apply font-mono text-xs text-slate; }
+  .case-arrow { @apply text-brass text-lg justify-self-end; }
+
+  .post-row {
+    @apply grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-6 py-7 border-b border-line no-underline;
+  }
+  .post-date { @apply font-mono text-xs text-slate sm:pt-1; }
+  .post-title { @apply font-display text-2xl text-ink mb-1.5; }
+
+  .post-body { @apply max-w-[68ch]; }
+  .post-body p { @apply text-ink mb-4; }
+
+  .tag { @apply font-mono text-[0.7rem] px-2.5 py-1 bg-brass-soft text-brass rounded-sm; }
+}
