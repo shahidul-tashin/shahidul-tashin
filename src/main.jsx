@@ -8,7 +8,7 @@ import './index.css'
 // works correctly once deployed under a GitHub Pages subpath.
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <BrowserRouter basename="/shahidul-tashin/">
+    <BrowserRouter basename="/">
       <App />
     </BrowserRouter>
   </React.StrictMode>,
