@@ -16,14 +16,15 @@ export default function Nav() {
     `${isActive ? 'text-ink font-medium border-b-2 border-brass' : 'text-slate'} pb-1 hover:text-brass transition-colors`
 
   return (
-    <div className="navbar bg-paper/90 backdrop-blur border-b border-line sticky top-0 z-50 px-4 sm:px-8 max-w-content mx-auto">
+    <div className="sticky top-0 z-50 px-4 mx-auto border-b navbar bg-paper/90 backdrop-blur border-line sm:px-8 max-w-content">
       <div className="navbar-start">
-        <NavLink to="/" className="font-display text-lg font-semibold text-ink">
-          S. I. Tashin
+        <img className='w-8 h-6 mr-5' src="/images/logo.png" alt="" />
+        <NavLink to="/" className="text-lg font-semibold font-display text-ink">
+          Shahidul Islam Tashin,M.Sc
         </NavLink>
       </div>
 
-      <div className="navbar-end hidden md:flex gap-7 text-sm">
+      <div className="hidden text-sm navbar-end md:flex gap-7">
         {links.map((link) => (
           <NavLink key={link.to} to={link.to} end={link.end} className={linkClass}>
             {link.label}
@@ -33,7 +34,7 @@ export default function Nav() {
 
       <div className="navbar-end md:hidden">
         <button
-          className="btn btn-ghost btn-sm font-mono text-xs"
+          className="font-mono text-xs btn btn-ghost btn-sm"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-label="Toggle navigation"
@@ -43,7 +44,7 @@ export default function Nav() {
       </div>
 
       {open && (
-        <ul className="absolute top-full left-0 right-0 bg-paper border-b border-line flex flex-col gap-4 p-6 md:hidden">
+        <ul className="absolute left-0 right-0 flex flex-col gap-4 p-6 border-b top-full bg-paper border-line md:hidden">
           {links.map((link) => (
             <li key={link.to}>
               <NavLink to={link.to} end={link.end} onClick={() => setOpen(false)} className={linkClass}>

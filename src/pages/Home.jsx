@@ -11,7 +11,7 @@ const socialLinks = [
 export default function Home() {
   return (
     <>
-      <section className="border-b border-line py-16 sm:py-24 px-4 sm:px-8 max-w-content mx-auto">
+      <section className="px-4 py-16 mx-auto border-b border-line sm:py-24 sm:px-8 max-w-content">
         <div className="grid md:grid-cols-[1.4fr_1fr] gap-10 items-end">
           <div>
             {/* Avatar: replace the placeholder below with your real photo.
@@ -23,19 +23,24 @@ export default function Home() {
                        <img src="/images/profile.jpg" alt="Md. Shahidul Islam Tashin" />
                      </div>
                    </div> */}
-            <div className="avatar avatar-placeholder mb-6">
-              <div className="bg-ink text-paper w-20 rounded-full flex items-center justify-center">
-                <span className="font-display text-2xl">ST</span>
+            <div className="mb-6 avatar avatar-placeholder">
+              <div className="flex items-center justify-center rounded-full w-44 bg-ink text-paper">
+                <span className="text-2xl font-display">
+                  <img src="/images/IMG_0862.png" alt="" />
+                </span>
+               
               </div>
             </div>
 
             <span className="eyebrow">Genetic Engineering → Applied AI</span>
-            <h1>Bridging biology and machine learning for medical diagnosis.</h1>
+            <h1>
+              Bridging biology and machine learning for medical diagnosis.
+            </h1>
             <p className="text-lg max-w-[46ch] mt-4">
-              Md. Shahidul Islam Tashin — genetic engineer turned AI
-              researcher, currently completing a Professional Master's in
-              Computer Science while building an explainable AI framework
-              for gallbladder cancer diagnosis.
+              Md. Shahidul Islam Tashin — genetic engineer turned AI researcher,
+              currently completing a Professional Master's in Computer Science
+              while building an explainable AI framework for gallbladder cancer
+              diagnosis.
             </p>
 
             <div className="flex items-center gap-5 mt-5">
@@ -43,41 +48,63 @@ export default function Home() {
                 <a
                   key={label}
                   href={href}
-                  target={href.startsWith('mailto') ? undefined : '_blank'}
-                  rel={href.startsWith('mailto') ? undefined : 'noreferrer'}
+                  target={href.startsWith("mailto") ? undefined : "_blank"}
+                  rel={href.startsWith("mailto") ? undefined : "noreferrer"}
                   aria-label={label}
                   title={label}
-                  className="text-slate hover:text-brass transition-colors"
+                  className="transition-colors text-slate hover:text-brass"
                 >
                   <Icon size={19} strokeWidth={1.75} />
                 </a>
               ))}
             </div>
 
-            <Link to="/research" className="btn bg-ink text-paper hover:bg-brass border-none mt-6">
+            <Link
+              to="/research"
+              className="mt-6 border-none btn bg-ink text-paper hover:bg-brass"
+            >
               See the research
             </Link>
           </div>
-          <div className="font-mono text-sm text-slate border-t md:border-t-0 md:border-l-2 border-brass-soft pt-4 md:pt-0 md:pl-5 grid gap-3">
-            <div><strong className="text-ink font-medium">Currently</strong><br />PMSCS, Jahangirnagar University (3rd semester)</div>
-            <div><strong className="text-ink font-medium">Background</strong><br />M.Sc. &amp; B.S. (Hons), Genetic Engineering &amp; Biotechnology, University of Dhaka</div>
-            <div><strong className="text-ink font-medium">Experience</strong><br />7 years of college-level teaching</div>
+          <div className="grid gap-3 pt-4 font-mono text-sm border-t text-slate md:border-t-0 md:border-l-2 border-brass-soft md:pt-0 md:pl-5">
+            <div>
+              <strong className="font-medium text-ink">Currently</strong>
+              <br />
+              PMSCS, Jahangirnagar University (3rd semester)
+            </div>
+            <div>
+              <strong className="font-medium text-ink">Background</strong>
+              <br />
+              M.Sc. &amp; B.S. (Hons), Genetic Engineering &amp; Biotechnology,
+              University of Dhaka
+            </div>
+            <div>
+              <strong className="font-medium text-ink">Experience</strong>
+              <br />7 years of college-level teaching
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 px-4 sm:px-8 max-w-content mx-auto">
-        <div className="flex justify-between items-baseline flex-wrap gap-6 mb-10">
+      <section className="px-4 py-16 mx-auto sm:py-20 sm:px-8 max-w-content">
+        <div className="flex flex-wrap items-baseline justify-between gap-6 mb-10">
           <h2>Research &amp; publications</h2>
-          <Link to="/research" className="btn btn-outline border-line hover:border-brass hover:text-brass btn-sm">
+          <Link
+            to="/research"
+            className="btn btn-outline border-line hover:border-brass hover:text-brass btn-sm"
+          >
             All research
           </Link>
         </div>
 
         <div className="border-t border-line">
           {research.map((r, i) => (
-            <Link to={`/research/${r.slug}`} className="case-row group" key={r.slug}>
-              <span className="case-num">{String(i + 1).padStart(2, '0')}</span>
+            <Link
+              to={`/research/${r.slug}`}
+              className="case-row group"
+              key={r.slug}
+            >
+              <span className="case-num">{String(i + 1).padStart(2, "0")}</span>
               <span className="case-title">{r.title}</span>
               <span className="case-role">{r.role}</span>
               <span className="case-year">{r.year}</span>
@@ -87,5 +114,5 @@ export default function Home() {
         </div>
       </section>
     </>
-  )
+  );
 }
