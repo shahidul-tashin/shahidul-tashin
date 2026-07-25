@@ -20,7 +20,7 @@ export default function Nav() {
       <div className="navbar-start">
         <img className='w-8 h-6 mr-5' src="/images/logo.png" alt="" />
         <NavLink to="/" className="text-lg font-semibold font-display text-ink">
-          Shahidul Islam Tashin,M.Sc
+          Shahidul Islam Tashin,B.Sc
         </NavLink>
       </div>
 
